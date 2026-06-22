@@ -19,8 +19,6 @@ jobs:
         run: zola build
 
       - name: Deploy to pages branch
-        env:
-          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
         run: |
           echo "ward.toulet.net" > public/.domains
           cd public
@@ -30,5 +28,5 @@ jobs:
           git add .
           git commit -m "deploy"
           git push --force \
-            "https://${{ github.repository_owner }}:${PAGES_TOKEN}@codeberg.org/${{ github.repository }}.git" \
+            "https://${{ forge.repository_owner }}:${{ forge.token }}@codeberg.org/${{ forge.repository }}.git" \
             HEAD:pages
