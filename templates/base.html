@@ -1,0 +1,84 @@
+<!doctype html>
+<html data-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+
+        <!-- Anti-FOUC: set theme before render -->
+        <script>
+            (function () {
+                const stored = localStorage.getItem("theme");
+                const preferred =
+                    stored ||
+                    (matchMedia("(prefers-color-scheme: dark)").matches
+                        ? "dark"
+                        : "light");
+                document.documentElement.dataset.theme = preferred;
+            })();
+        </script>
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Open Props -->
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/open-props/open-props.min.css"
+        />
+        <link rel="stylesheet" href="/css/style.css" />
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <a href="/" class="site-title">{{ config.title }}</a>
+                <div class="nav-links">
+                    <a href="/blog/">Writing</a>
+                    <button
+                        class="theme-toggle"
+                        id="theme-toggle"
+                        aria-label="Toggle theme"
+                    >
+                        ☾
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main>{% block content %}{% endblock content %}</main>
+
+        <footer>
+            <p>{{ config.title }}</p>
+        </footer>
+
+        <script>
+            const toggle = document.getElementById("theme-toggle");
+            const html = document.documentElement;
+
+            function updateIcon(theme) {
+                toggle.textContent = theme === "dark" ? "☀" : "☾";
+                toggle.setAttribute(
+                    "aria-label",
+                    theme === "dark"
+                        ? "Switch to light mode"
+                        : "Switch to dark mode",
+                );
+            }
+
+            updateIcon(html.dataset.theme);
+
+            toggle.addEventListener("click", () => {
+                const next = html.dataset.theme === "dark" ? "light" : "dark";
+                html.dataset.theme = next;
+                localStorage.setItem("theme", next);
+                updateIcon(next);
+            });
+        </script>
+    </body>
+</html>

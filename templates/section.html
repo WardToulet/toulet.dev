@@ -1,0 +1,17 @@
+{% extends "base.html" %} {% block content %}
+<section class="post-index">
+    <span class="eyebrow">Writing</span>
+    {% if section.pages %}
+    <ul class="post-list">
+        {% for page in section.pages %}
+        <li>
+            <a href="{{ page.permalink }}">{{ page.title }}</a>
+            {% if page.date %}<time>{{ page.date | date(format="%B %d, %Y") }}</time>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">Nothing here yet.</p>
+    {% endif %}
+</section>
+{% endblock content %}

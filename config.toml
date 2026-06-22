@@ -1,0 +1,5 @@
+base_url = "https://ward.toulet.net"
+title = "toulet.dev"
+description = "MyBlog"
+
+build_search_index = true
