@@ -2,6 +2,10 @@
 title = "Trellis - Schemas as a primitive"
 date = 2026-06-20
 draft = true
+tags = ["trellis", "type-theory", "cue"]
+
+[extra]
+series = "trellis"
 +++
 
 Trellis takes a lot of inspiration from [CUE](https://cuelang.org/). Just like CUE there is no differentiation between values and datatypes — they all live on the lattice.

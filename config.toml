@@ -1,5 +1,19 @@
-base_url = "https://wardtoulet.codeberg.page/toulet.dev"
+base_url = "https://toulet.dev"
 title = "toulet.dev"
-description = "MyBlog"
+description = "Writing on identity security and distributed systems."
 
 build_search_index = true
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [
+    { name = "tags" },
+]
+
+[extra]
+author = "Ward Toulet"
+rel_me = ["https://codeberg.org/wardtoulet", "https://github.com/WardToulet"]
+# webmention_endpoint = "https://webmention.io/wardtoulet.codeberg.page/webmention"
+
+[markdown]
+# highlighting = { theme = "base16-ocean-light" }

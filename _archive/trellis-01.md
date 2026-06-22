@@ -2,6 +2,10 @@
 title = "Trellis - Progressive Authentication"
 date = 2026-06-20
 draft = true
+tags = ["trellis", "authentication", "identity"]
+
+[extra]
+series = "trellis"
 +++
 
 In most identity systems, authentication is a gate. You jump through the required

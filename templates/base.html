@@ -4,6 +4,11 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+        <meta name="description" content="{% if page.description %}{{ page.description }}{% elif section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+        <meta property="og:title" content="{% if page.title %}{{ page.title }} — {{ config.title }}{% else %}{{ config.title }}{% endif %}">
+        <meta property="og:description" content="{% if page.description %}{{ page.description }}{% elif section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}">
+        <meta property="og:type" content="{% if page %}article{% else %}website{% endif %}">
+        <link rel="canonical" href="{% if page.permalink %}{{ page.permalink }}{% elif section.permalink %}{{ section.permalink }}{% else %}{{ config.base_url }}{% endif %}">
 
         <!-- Anti-FOUC: set theme before render -->
         <script>
@@ -15,6 +20,12 @@
                         ? "dark"
                         : "light");
                 document.documentElement.dataset.theme = preferred;
+                document.addEventListener("DOMContentLoaded", function () {
+                    const hlStyle = document.getElementById("hl-style");
+                    if (hlStyle) {
+                        hlStyle.href = preferred === "dark" ? hlStyle.dataset.dark : hlStyle.dataset.light;
+                    }
+                });
             })();
         </script>
 
@@ -22,7 +33,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400..800;1,400..800&family=Raleway:wght@300..600&display=swap"
             rel="stylesheet"
         />
 
@@ -31,38 +42,72 @@
             rel="stylesheet"
             href="https://unpkg.com/open-props/open-props.min.css"
         />
-        <link rel="stylesheet" href="/css/style.css" />
+        <link rel="stylesheet" href="{{ get_url(path='css/style.css') }}" />
+        <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">
+
+        <!-- IndieWeb -->
+        {% for url in config.extra.rel_me %}
+        <link rel="me" href="{{ url }}">
+        {% endfor %}
+        {% if config.extra.webmention_endpoint %}
+        <link rel="webmention" href="{{ config.extra.webmention_endpoint }}">
+        {% endif %}
     </head>
 
     <body>
+        <a href="#main-content" class="skip-nav">Skip to main content</a>
         <header>
             <nav>
-                <a href="/" class="site-title">{{ config.title }}</a>
+                <a href="{{ config.base_url }}" class="site-title">{{ config.title }}</a>
                 <div class="nav-links">
-                    <a href="/blog/">Writing</a>
+                    <a href="{{ config.base_url }}/blog/">Writing</a>
+                    <a href="{{ config.base_url }}/search/">Search</a>
                     <button
                         class="theme-toggle"
                         id="theme-toggle"
                         aria-label="Toggle theme"
                     >
-                        ☾
+                        <!-- icon injected by JS -->
                     </button>
                 </div>
             </nav>
         </header>
 
-        <main>{% block content %}{% endblock content %}</main>
+        <main id="main-content" class="{% block main_class %}{% endblock %}">{% block content %}{% endblock content %}</main>
 
         <footer>
-            <p>{{ config.title }}</p>
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="{{ config.base_url }}" class="site-title">{{ config.title }}</a>
+                    <p class="footer-tagline">Writing on identity, distributed systems, and open source.</p>
+                </div>
+                <nav class="footer-links">
+                    <a href="{{ config.base_url }}/blog/">Writing</a>
+                    <a href="https://codeberg.org/wardtoulet" rel="noopener me">Codeberg</a>
+                    <a href="https://github.com/WardToulet" rel="noopener me">GitHub</a>
+                    <a href="https://codeberg.org/wardtoulet/trellis" rel="noopener">Trellis</a>
+                    <a href="{{ get_url(path='atom.xml') }}" type="application/atom+xml">Feed</a>
+                </nav>
+                <p class="footer-copy">&copy; {{ now() | date(format="%Y") }} Ward Toulet</p>
+            </div>
         </footer>
+
+        <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 4l8 8h-5v8H9v-8H4l8-8z"/>
+            </svg>
+        </button>
 
         <script>
             const toggle = document.getElementById("theme-toggle");
             const html = document.documentElement;
 
+            const sunIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm10-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM4 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm14.95-7.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM6.757 17.657a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm11.9 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 0 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM6.757 6.343a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 6.05 4.222l.707.707a1 1 0 0 1 0 1.414zM12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7z"/></svg>`;
+
+            const moonIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>`;
+
             function updateIcon(theme) {
-                toggle.textContent = theme === "dark" ? "☀" : "☾";
+                toggle.innerHTML = theme === "dark" ? sunIcon : moonIcon;
                 toggle.setAttribute(
                     "aria-label",
                     theme === "dark"
@@ -75,10 +120,163 @@
 
             toggle.addEventListener("click", () => {
                 const next = html.dataset.theme === "dark" ? "light" : "dark";
-                html.dataset.theme = next;
-                localStorage.setItem("theme", next);
-                updateIcon(next);
+                const apply = () => {
+                    html.dataset.theme = next;
+                    localStorage.setItem("theme", next);
+                    updateIcon(next);
+                    const hlStyle = document.getElementById("hl-style");
+                    if (hlStyle) {
+                        hlStyle.href = next === "dark" ? hlStyle.dataset.dark : hlStyle.dataset.light;
+                    }
+                };
+                if (document.startViewTransition) {
+                    document.startViewTransition(apply);
+                } else {
+                    apply();
+                }
             });
         </script>
+
+        <script>
+            // TOC scroll-spy
+            (function () {
+                const toc = document.querySelector('.toc--plain');
+                if (!toc) return;
+                const headings = Array.from(document.querySelectorAll('.post-body h2, .post-body h3'));
+                if (!headings.length) return;
+                const links = Array.from(toc.querySelectorAll('a[href]'));
+                let active = null;
+                function setActive(id) {
+                    if (active === id) return;
+                    active = id;
+                    links.forEach(a => {
+                        const match = a.getAttribute('href').endsWith('#' + id);
+                        a.classList.toggle('toc-active', match);
+                    });
+                }
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) setActive(entry.target.id);
+                    });
+                }, { rootMargin: '0px 0px -60% 0px', threshold: 0 });
+                headings.forEach(h => observer.observe(h));
+            })();
+        </script>
+
+        <script>
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const items = document.querySelectorAll('.post-list li');
+                if (items.length) {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                const siblings = [...entry.target.parentElement.children];
+                                const i = siblings.indexOf(entry.target);
+                                setTimeout(() => entry.target.classList.add('visible'), i * 70);
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.1 });
+                    items.forEach(item => observer.observe(item));
+                }
+            }
+        </script>
+        <script>
+            // Back to top
+            (function () {
+                const btn = document.getElementById('back-to-top');
+                if (!btn) return;
+                window.addEventListener('scroll', () => {
+                    btn.classList.toggle('visible', window.scrollY > 400);
+                }, { passive: true });
+                btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            })();
+
+            // Reading progress bar
+            (function () {
+                const bar = document.getElementById('progress-bar');
+                if (!bar) return;
+                window.addEventListener('scroll', () => {
+                    const doc = document.documentElement;
+                    const scrolled = doc.scrollTop / (doc.scrollHeight - doc.clientHeight);
+                    bar.style.width = (scrolled * 100) + '%';
+                }, { passive: true });
+            })();
+
+            // Copy buttons on code blocks
+            (function () {
+                document.querySelectorAll('.post-body pre').forEach(pre => {
+                    const btn = document.createElement('button');
+                    btn.className = 'copy-btn';
+                    btn.textContent = 'Copy';
+                    btn.addEventListener('click', () => {
+                        navigator.clipboard.writeText(pre.querySelector('code')?.innerText || pre.innerText).then(() => {
+                            btn.textContent = 'Copied!';
+                            setTimeout(() => btn.textContent = 'Copy', 2000);
+                        });
+                    });
+                    pre.style.position = 'relative';
+                    pre.appendChild(btn);
+                });
+            })();
+        </script>
+        {% if page.extra.mermaid %}
+        <script type="module">
+            import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+            const themes = {
+                light: {
+                    primaryColor: '#e8f2d4',
+                    primaryTextColor: '#2d4411',
+                    primaryBorderColor: '#a8c878',
+                    lineColor: '#557029',
+                    secondaryColor: '#f0f7e4',
+                    tertiaryColor: '#fbfef7',
+                    background: '#fbfef7',
+                    mainBkg: '#e8f2d4',
+                    nodeBorder: '#557029',
+                    clusterBkg: '#f0f7e4',
+                    titleColor: '#2d4411',
+                    edgeLabelBackground: '#fbfef7',
+                    fontFamily: 'Raleway, sans-serif',
+                },
+                dark: {
+                    primaryColor: '#1e2916',
+                    primaryTextColor: '#d4e8b8',
+                    primaryBorderColor: '#2a3c1c',
+                    lineColor: '#779e4b',
+                    secondaryColor: '#242f18',
+                    tertiaryColor: '#111812',
+                    background: '#111812',
+                    mainBkg: '#1e2916',
+                    nodeBorder: '#779e4b',
+                    clusterBkg: '#242f18',
+                    titleColor: '#d4e8b8',
+                    edgeLabelBackground: '#111812',
+                    fontFamily: 'Raleway, sans-serif',
+                },
+            };
+
+            const diagrams = [...document.querySelectorAll('.mermaid')];
+            const sources = new Map(diagrams.map(el => [el, el.textContent.trim()]));
+            let counter = 0;
+
+            async function renderMermaid(theme) {
+                mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: themes[theme] ?? themes.light });
+                for (const [el, src] of sources) {
+                    const { svg } = await mermaid.render('mermaid-' + counter++, src);
+                    el.innerHTML = svg;
+                }
+            }
+
+            renderMermaid(document.documentElement.dataset.theme);
+
+            document.getElementById('theme-toggle')?.addEventListener('click', () =>
+                requestAnimationFrame(() => requestAnimationFrame(() =>
+                    renderMermaid(document.documentElement.dataset.theme)
+                ))
+            );
+        </script>
+        {% endif %}
     </body>
 </html>

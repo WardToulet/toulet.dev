@@ -1,0 +1,4 @@
+<div class="callout callout-{{ type | default(value='note') }}">
+    {% if title %}<strong class="callout-title">{{ title }}</strong>{% endif %}
+    <div class="callout-body">{{ body | safe }}</div>
+</div>

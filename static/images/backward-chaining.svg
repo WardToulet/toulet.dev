@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400">
+  <defs>
+    <marker id="ah-grn" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 z" fill="#3a6a36"/>
+    </marker>
+    <marker id="ah-grey" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 z" fill="#8aaa80"/>
+    </marker>
+    <marker id="ah-red" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 z" fill="#c07070"/>
+    </marker>
+    <style>
+      .bg          { fill: #f0f4eb; }
+      .node        { fill: #e4ecda; stroke: #5a7a46; stroke-width: 1.5; }
+      .node-unavail{ fill: #dce4d8; stroke: #8aaa80; stroke-width: 1.5; }
+      .node-avail  { fill: #d0e8c8; stroke: #3a6a36; stroke-width: 2; }
+      .lbl-mono    { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 11px; fill: #2c3d20; text-anchor: middle; }
+      .lbl-bold    { font-family: system-ui, sans-serif; font-size: 11px; font-weight: bold; fill: #2c3d20; text-anchor: middle; }
+      .lbl-small   { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 10px; fill: #6a8a60; text-anchor: middle; }
+      .lbl-sub     { font-family: system-ui, sans-serif; font-size: 10px; fill: #6a8a60; font-style: italic; text-anchor: middle; }
+      .lbl-ann     { font-family: system-ui, sans-serif; font-size: 10px; fill: #6a8a60; font-style: italic; text-anchor: middle; }
+      .lbl-ann-grn { font-family: system-ui, sans-serif; font-size: 10px; fill: #3a6a36; font-style: italic; text-anchor: middle; }
+      .lbl-ann-red { font-family: system-ui, sans-serif; font-size: 10px; fill: #c07070; font-style: italic; text-anchor: middle; }
+      .lbl-hdr     { font-family: system-ui, sans-serif; font-size: 10px; fill: #6a8a60; text-anchor: middle; }
+      .lbl-cross   { font-family: system-ui, sans-serif; font-size: 18px; fill: #c07070; text-anchor: middle; }
+      .lbl-check   { font-family: system-ui, sans-serif; font-size: 18px; fill: #3a6a36; text-anchor: middle; }
+      .edge-grn    { stroke: #3a6a36; stroke-width: 1.5; fill: none; marker-end: url(#ah-grn); }
+      .edge-grey   { stroke: #8aaa80; stroke-width: 1.5; fill: none; stroke-dasharray: 5 3; marker-end: url(#ah-grey); }
+      .edge-red    { stroke: #c07070; stroke-width: 1.5; fill: none; stroke-dasharray: 5 3; marker-end: url(#ah-red); }
+      @media (prefers-color-scheme: dark) {
+        .bg           { fill: #111a0d; }
+        .node         { fill: #1e2d18; stroke: #6a9a56; }
+        .node-unavail { fill: #1a2018; stroke: #607858; }
+        .node-avail   { fill: #162a10; stroke: #4a8a40; }
+        .lbl-mono     { fill: #b8cca4; }
+        .lbl-bold     { fill: #b8cca4; }
+        .lbl-small    { fill: #6a9a56; }
+        .lbl-sub      { fill: #6a9a56; }
+        .lbl-ann      { fill: #6a9a56; }
+        .lbl-ann-grn  { fill: #4a8a40; }
+        .lbl-ann-red  { fill: #c08070; }
+        .lbl-hdr      { fill: #6a9a56; }
+        .lbl-cross    { fill: #c08070; }
+        .lbl-check    { fill: #4a8a40; }
+        .edge-grn     { stroke: #4a8a40; }
+        .edge-grey    { stroke: #607858; }
+        .edge-red     { stroke: #c08070; }
+      }
+    </style>
+  </defs>
+
+  <rect width="620" height="400" class="bg" rx="12"/>
+
+  <!-- "target requirement" label above box -->
+  <text x="310" y="20" class="lbl-hdr">target requirement</text>
+
+  <!-- Target requirement box -->
+  <rect x="30" y="25" width="560" height="56" rx="8" class="node"/>
+  <text x="310" y="50" class="lbl-mono">{ factors: ["passkey"]</text>
+  <text x="310" y="68" class="lbl-mono">  | ["password","totp"] }</text>
+
+  <!-- ChallengePasskey (unavailable) -->
+  <rect x="20" y="175" width="210" height="90" rx="8" class="node-unavail"/>
+  <text x="125" y="205" class="lbl-bold">ChallengePasskey</text>
+  <text x="125" y="222" class="lbl-small">pre: { }</text>
+  <text x="125" y="238" class="lbl-small">eff: { factors: ["passkey"] }</text>
+  <!-- Cross mark -->
+  <text x="215" y="197" class="lbl-cross">&#x2717;</text>
+
+  <!-- VerifyTOTP (available) -->
+  <rect x="390" y="175" width="210" height="90" rx="8" class="node-avail"/>
+  <text x="495" y="205" class="lbl-bold">VerifyTOTP</text>
+  <text x="495" y="222" class="lbl-small">pre: { factors: ["password"] }</text>
+  <text x="495" y="238" class="lbl-small">eff: { factors: [...,"totp"] }</text>
+  <!-- Check mark -->
+  <text x="585" y="197" class="lbl-check">&#x2713;</text>
+
+  <!-- "planner selects ↓" annotation -->
+  <text x="495" y="168" class="lbl-ann">planner selects &#x2193;</text>
+
+  <!-- Current session state box -->
+  <rect x="155" y="330" width="310" height="52" rx="8" class="node"/>
+  <text x="310" y="360" class="lbl-mono">{ factors: ["password"] }</text>
+  <text x="310" y="377" class="lbl-sub">current session state</text>
+
+  <!-- Arrow: target → ChallengePasskey (dashed grey) -->
+  <path d="M 160 81 Q 125 130 125 175" class="edge-grey"/>
+  <text x="60" y="128" class="lbl-ann">effect would satisfy</text>
+
+  <!-- Arrow: target → VerifyTOTP (solid green) -->
+  <path d="M 460 81 Q 495 130 495 175" class="edge-grn"/>
+  <text x="520" y="128" class="lbl-ann-grn">effect would satisfy</text>
+
+  <!-- Arrow: ChallengePasskey → current state (dashed red) -->
+  <path d="M 125 265 Q 125 330 225 330" class="edge-red"/>
+  <text x="80" y="310" class="lbl-ann-red">precond: {} &#x2192; &#x2717;</text>
+
+  <!-- Arrow: VerifyTOTP → current state (solid green) -->
+  <path d="M 495 265 Q 495 330 395 330" class="edge-grn"/>
+  <text x="540" y="310" class="lbl-ann-grn">precond met &#x2713;</text>
+
+</svg>

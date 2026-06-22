@@ -1,5 +1,20 @@
-{% extends "base.html" %} {% block content %}
-<div class="home-hero">
+{% extends "base.html" %}
+{% block content %}
+{% set blog = get_section(path="blog/_index.md") %}
+
+<div class="home-hero h-card">
+    <a class="u-url u-uid" href="{{ config.base_url }}" hidden></a>
+    <span class="p-name" hidden>{{ config.extra.author }}</span>
+    {% for url in config.extra.rel_me %}
+    <a class="u-url" href="{{ url }}" rel="me" hidden></a>
+    {% endfor %}
+    <svg class="hero-deco" aria-hidden="true" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <text x="10"  y="40"  font-size="28" fill="currentColor" opacity="0.18" transform="rotate(-10,10,40)">✦</text>
+        <text x="100" y="25"  font-size="14" fill="currentColor" opacity="0.12" transform="rotate(8,100,25)">✧</text>
+        <text x="130" y="80"  font-size="20" fill="currentColor" opacity="0.1"  transform="rotate(-5,130,80)">✦</text>
+        <text x="50"  y="130" font-size="10" fill="currentColor" opacity="0.12" transform="rotate(15,50,130)">✧</text>
+        <text x="5"   y="100" font-size="12" fill="currentColor" opacity="0.08" transform="rotate(-8,5,100)">✱</text>
+    </svg>
     <span class="eyebrow">Hello, I&rsquo;m</span>
     <h1>{{ config.title }}</h1>
     {% if section.content %}
@@ -7,17 +22,21 @@
     {% endif %}
 </div>
 
-{% if section.pages %}
-<section class="post-index">
-    <span class="eyebrow">Writing</span>
-    <ul class="post-list">
-        {% for page in section.pages %}
-        <li>
-            <a href="{{ page.permalink }}">{{ page.title }}</a>
+{% if blog.pages %}
+<ul class="post-list">
+    {% for page in blog.pages | slice(end=3) %}
+    <li>
+        <span class="post-meta">
             {% if page.date %}<time>{{ page.date | date(format="%B %d, %Y") }}</time>{% endif %}
-        </li>
-        {% endfor %}
-    </ul>
-</section>
+            {% if page.reading_time %}<span class="post-reading-time">{{ page.reading_time }} min read</span>{% endif %}
+        </span>
+        <a href="{{ page.permalink }}">{{ page.title }}</a>
+        {% if page.description %}
+        <p class="post-list-desc">{{ page.description }}</p>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+<p class="see-all"><a href="{{ get_url(path='blog') }}">See all writing →</a></p>
 {% endif %}
 {% endblock content %}

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 510">
+  <defs>
+    <marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 z" fill="#5a7a46"/>
+    </marker>
+    <style>
+      .bg   { fill: #f0f4eb; }
+      .node { fill: #e4ecda; stroke: #5a7a46; stroke-width: 1.5; }
+      .act  { fill: #d0e4c4; stroke: #5a7a46; stroke-width: 1.5; }
+      .edge { stroke: #5a7a46; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+      .lbl  { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 12px; fill: #2c3d20; text-anchor: middle; dominant-baseline: middle; }
+      .elbl { font-family: system-ui, sans-serif; font-size: 10px; fill: #6a8a60; font-style: italic; text-anchor: middle; }
+      .ann  { font-family: system-ui, sans-serif; font-size: 10px; fill: #8aaa80; text-anchor: middle; }
+      @media (prefers-color-scheme: dark) {
+        .bg   { fill: #111a0d; }
+        .node { fill: #1e2d18; stroke: #6a9a56; }
+        .act  { fill: #162310; stroke: #6a9a56; }
+        .lbl  { fill: #b8cca4; }
+        .elbl { fill: #6a9a56; }
+        .ann  { fill: #4a7038; }
+        .edge { stroke: #6a9a56; }
+      }
+    </style>
+  </defs>
+
+  <rect width="700" height="510" class="bg" rx="12"/>
+
+  <!-- ── Main column (cx=360) ── -->
+
+  <!-- 1. query aggregate (cy=55) -->
+  <rect x="270" y="37" width="180" height="36" rx="8" class="node"/>
+  <text x="360" y="55" class="lbl">query aggregate</text>
+
+  <!-- 2. satisfied? diamond (cy=125, hw=65, hh=26) -->
+  <polygon points="360,99 425,125 360,151 295,125" class="node"/>
+  <text x="360" y="125" class="lbl">satisfied?</text>
+
+  <!-- done (yes) -->
+  <ellipse cx="570" cy="125" rx="48" ry="22" class="act"/>
+  <text x="570" y="125" class="lbl">done</text>
+
+  <!-- 3. plan (cy=210) -->
+  <rect x="235" y="192" width="250" height="36" rx="8" class="node"/>
+  <text x="360" y="210" class="lbl">plan( state &amp; view, goal )</text>
+
+  <!-- 4. select task (cy=278) -->
+  <rect x="275" y="260" width="170" height="36" rx="8" class="node"/>
+  <text x="360" y="278" class="lbl">select task</text>
+
+  <!-- 5. collect inputs (cy=349, h=46 to fit annotation) -->
+  <rect x="260" y="326" width="200" height="46" rx="8" class="node"/>
+  <text x="360" y="342" class="lbl">collect inputs</text>
+  <text x="360" y="360" class="ann">from view or user</text>
+
+  <!-- 6. call service (cy=406) -->
+  <rect x="280" y="388" width="160" height="36" rx="8" class="node"/>
+  <text x="360" y="406" class="lbl">call service</text>
+
+  <!-- 7. result? diamond (cy=470, hw=64, hh=25) -->
+  <polygon points="360,445 424,470 360,495 296,470" class="node"/>
+  <text x="360" y="470" class="lbl">result?</text>
+
+  <!-- ── SUCCESS box (left, cy=470) ── -->
+  <rect x="18" y="447" width="175" height="46" rx="8" class="node"/>
+  <text x="105" y="463" class="lbl">issue command</text>
+  <text x="105" y="480" class="lbl">view ← view &amp; effect</text>
+
+  <!-- ── FAILURE box (right, cy=470) ── -->
+  <rect x="507" y="447" width="170" height="46" rx="8" class="node"/>
+  <text x="592" y="463" class="lbl">surface error</text>
+  <text x="592" y="480" class="lbl">retry / halt</text>
+
+  <!-- ── Edges: main flow ── -->
+
+  <!-- query → satisfied? -->
+  <line x1="360" y1="73" x2="360" y2="99" class="edge"/>
+
+  <!-- satisfied? no → plan -->
+  <line x1="360" y1="151" x2="360" y2="192" class="edge"/>
+  <text x="368" y="173" class="elbl" text-anchor="start">no</text>
+
+  <!-- satisfied? yes → done -->
+  <line x1="425" y1="125" x2="522" y2="125" class="edge"/>
+  <text x="473" y="116" class="elbl">yes</text>
+
+  <!-- plan → select -->
+  <line x1="360" y1="228" x2="360" y2="260" class="edge"/>
+
+  <!-- select → collect -->
+  <line x1="360" y1="296" x2="360" y2="326" class="edge"/>
+
+  <!-- collect → call -->
+  <line x1="360" y1="372" x2="360" y2="388" class="edge"/>
+
+  <!-- call → result? -->
+  <line x1="360" y1="424" x2="360" y2="445" class="edge"/>
+
+  <!-- result? success → success box -->
+  <line x1="296" y1="470" x2="193" y2="470" class="edge"/>
+  <text x="244" y="461" class="elbl">success</text>
+
+  <!-- result? failure → halt box -->
+  <line x1="424" y1="470" x2="507" y2="470" class="edge"/>
+  <text x="465" y="461" class="elbl">failure</text>
+
+  <!-- ── SUCCESS loop back to query (left rail) ── -->
+  <path d="M 18 470 L 8 470 L 8 55 L 270 55" class="edge"/>
+
+</svg>

@@ -1,0 +1,11 @@
+{% extends "base.html" %} {% block content %}
+<div class="tag-archive">
+    <span class="eyebrow">Tags</span>
+    <h1>All tags</h1>
+    <ul class="tag-cloud" style="margin-top: var(--size-8);">
+        {% for term in terms %}
+        <li><a href="{{ term.permalink }}" class="tag">#{{ term.name }} <span class="tag-count">{{ term.pages | length }}</span></a></li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock content %}

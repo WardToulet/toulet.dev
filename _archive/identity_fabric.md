@@ -2,6 +2,10 @@
 title = "Identity Fabric"
 date = 2026-06-20
 draft = true
+tags = ["identity", "trellis", "distributed-systems"]
+
+[extra]
+series = "trellis"
 +++
 
 One of the more recent terms in identity security is the Identity Fabric. This

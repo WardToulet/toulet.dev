@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220">
+  <defs>
+    <style>
+      .bg       { fill: #f0f4eb; }
+      .node     { fill: #e4ecda; stroke: #5a7a46; stroke-width: 1.5; }
+      .hdr      { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 12px; font-weight: bold; fill: #2c3d20; text-anchor: middle; }
+      .divider  { stroke: #5a7a46; stroke-width: 1; opacity: 0.4; }
+      .lbl-key  { font-family: system-ui, sans-serif; font-size: 10px; font-style: italic; fill: #6a8a60; text-anchor: start; }
+      .lbl-val  { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 10px; fill: #2c3d20; text-anchor: start; }
+      .lbl-ann  { font-family: system-ui, sans-serif; font-size: 10px; font-style: italic; fill: #6a8a60; text-anchor: middle; }
+      @media (prefers-color-scheme: dark) {
+        .bg      { fill: #111a0d; }
+        .node    { fill: #1e2d18; stroke: #6a9a56; }
+        .hdr     { fill: #b8cca4; }
+        .divider { stroke: #6a9a56; }
+        .lbl-key { fill: #6a9a56; }
+        .lbl-val { fill: #b8cca4; }
+        .lbl-ann { fill: #6a9a56; }
+      }
+    </style>
+  </defs>
+
+  <rect width="640" height="220" class="bg" rx="12"/>
+
+  <!-- Box 1: Factor Service (x=10, w=190) -->
+  <rect x="10" y="15" width="190" height="190" rx="8" class="node"/>
+  <text x="105" y="42" class="hdr">Factor Service</text>
+  <line x1="18" y1="52" x2="192" y2="52" class="divider"/>
+  <text x="22" y="72"  class="lbl-key">input:</text>
+  <text x="22" y="88"  class="lbl-val">  { code: string }</text>
+  <text x="22" y="112" class="lbl-key">returns:</text>
+  <text x="22" y="128" class="lbl-val">  { factors:</text>
+  <text x="22" y="144" class="lbl-val">    [..., "totp"] }</text>
+
+  <!-- Box 2: Planner (x=225, w=190) -->
+  <rect x="225" y="15" width="190" height="190" rx="8" class="node"/>
+  <text x="320" y="42" class="hdr">Planner</text>
+  <line x1="233" y1="52" x2="407" y2="52" class="divider"/>
+  <text x="237" y="72"  class="lbl-key">state (query engine):</text>
+  <text x="237" y="88"  class="lbl-val">  { factors: ["pwd"] }</text>
+  <text x="237" y="112" class="lbl-key">target:</text>
+  <text x="237" y="128" class="lbl-val">  { factors: ["passkey"]</text>
+  <text x="237" y="144" class="lbl-val">    | ["pwd","totp"] }</text>
+
+  <!-- Box 3: Session Service (x=440, w=190) -->
+  <rect x="440" y="15" width="190" height="190" rx="8" class="node"/>
+  <text x="535" y="42" class="hdr">Session Service</text>
+  <line x1="448" y1="52" x2="622" y2="52" class="divider"/>
+  <text x="452" y="72"  class="lbl-key">command:</text>
+  <text x="452" y="88"  class="lbl-val">  ApplyEffect</text>
+  <text x="452" y="112" class="lbl-key">effect:</text>
+  <text x="452" y="128" class="lbl-val">  { factors:</text>
+  <text x="452" y="144" class="lbl-val">    [..., "totp"] }</text>
+
+  <!-- Annotations below boxes -->
+  <text x="105" y="218" class="lbl-ann">knows nothing else</text>
+  <text x="320" y="218" class="lbl-ann">does not call services</text>
+  <text x="535" y="218" class="lbl-ann">knows nothing of why</text>
+
+</svg>

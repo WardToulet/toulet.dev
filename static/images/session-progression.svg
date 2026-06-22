@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270">
+  <defs>
+    <marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 z" fill="#5a7a46"/>
+    </marker>
+    <style>
+      .bg        { fill: #f0f4eb; }
+      .node      { fill: #e4ecda; stroke: #5a7a46; stroke-width: 1.5; }
+      .node-ok   { fill: #d4ecd0; stroke: #3a6a36; stroke-width: 1.5; }
+      .req-box   { fill: none; stroke: #5a7a46; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .edge      { stroke: #5a7a46; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+      .lbl-mono  { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 11px; fill: #2c3d20; text-anchor: middle; }
+      .lbl-sub   { font-family: system-ui, sans-serif; font-size: 10px; fill: #6a8a60; font-style: italic; text-anchor: middle; }
+      .lbl-edge  { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 10px; fill: #2c3d20; text-anchor: middle; }
+      .lbl-req   { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 11px; fill: #5a7a46; text-anchor: middle; }
+      .lbl-gap   { font-family: system-ui, sans-serif; font-size: 10px; fill: #a06060; text-anchor: middle; }
+      .lbl-sat   { font-family: system-ui, sans-serif; font-size: 10px; fill: #3a6a36; font-weight: bold; text-anchor: middle; }
+      @media (prefers-color-scheme: dark) {
+        .bg        { fill: #111a0d; }
+        .node      { fill: #1e2d18; stroke: #6a9a56; }
+        .node-ok   { fill: #1a3018; stroke: #5a9a50; }
+        .req-box   { stroke: #6a9a56; }
+        .edge      { stroke: #6a9a56; }
+        .lbl-mono  { fill: #b8cca4; }
+        .lbl-sub   { fill: #6a9a56; }
+        .lbl-edge  { fill: #b8cca4; }
+        .lbl-req   { fill: #6a9a56; }
+        .lbl-gap   { fill: #c08070; }
+        .lbl-sat   { fill: #5a9a50; }
+      }
+    </style>
+  </defs>
+
+  <rect width="700" height="270" class="bg" rx="12"/>
+
+  <!-- Requirement box (dashed) -->
+  <rect x="20" y="15" width="660" height="44" rx="8" class="req-box"/>
+  <text x="350" y="40" class="lbl-req">requirement: { factors: ["password", "totp"] }</text>
+
+  <!-- Session box 1: start -->
+  <rect x="10" y="95" width="160" height="85" rx="8" class="node"/>
+  <text x="90" y="135" class="lbl-mono">{ id: "s_01" }</text>
+  <text x="90" y="155" class="lbl-sub">session start</text>
+
+  <!-- Session box 2: after password -->
+  <rect x="265" y="95" width="170" height="85" rx="8" class="node"/>
+  <text x="350" y="128" class="lbl-mono">{ factors:</text>
+  <text x="350" y="145" class="lbl-mono">  ["password"] }</text>
+  <text x="350" y="165" class="lbl-sub">after password</text>
+
+  <!-- Session box 3: satisfied (success tint) -->
+  <rect x="520" y="95" width="170" height="85" rx="8" class="node-ok"/>
+  <text x="605" y="128" class="lbl-mono">{ factors:</text>
+  <text x="605" y="145" class="lbl-mono">  ["password","totp"] }</text>
+  <text x="605" y="165" class="lbl-sub">after TOTP</text>
+
+  <!-- Arrow 1: box1 → box2 -->
+  <line x1="170" y1="137" x2="265" y2="137" class="edge"/>
+  <text x="217" y="128" class="lbl-edge">+ password</text>
+
+  <!-- Arrow 2: box2 → box3 -->
+  <line x1="435" y1="137" x2="520" y2="137" class="edge"/>
+  <text x="477" y="128" class="lbl-edge">+ totp</text>
+
+  <!-- Status labels below boxes -->
+  <text x="90"  y="224" class="lbl-gap">gap: password, totp</text>
+  <text x="350" y="224" class="lbl-gap">gap: totp</text>
+  <text x="605" y="224" class="lbl-sat">&#x2713; satisfies requirement</text>
+
+</svg>

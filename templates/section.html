@@ -1,17 +1,35 @@
 {% extends "base.html" %} {% block content %}
-<section class="post-index">
-    <span class="eyebrow">Writing</span>
-    {% if section.pages %}
-    <ul class="post-list">
-        {% for page in section.pages %}
-        <li>
-            <a href="{{ page.permalink }}">{{ page.title }}</a>
-            {% if page.date %}<time>{{ page.date | date(format="%B %d, %Y") }}</time>{% endif %}
-        </li>
-        {% endfor %}
-    </ul>
-    {% else %}
-    <p class="empty">Nothing here yet.</p>
+<div class="section-header">
+    <span class="eyebrow">{{ section.title }}</span>
+    {% if section.content %}
+    <div class="section-description">{{ section.content | safe }}</div>
     {% endif %}
-</section>
+</div>
+
+{% if section.pages %}
+<ul class="post-list">
+    {% for page in section.pages %}
+    <li>
+        <span class="post-meta">
+            {% if page.date %}<time>{{ page.date | date(format="%B %d, %Y") }}</time>{% endif %}
+            {% if page.reading_time %}<span class="post-reading-time">{{ page.reading_time }} min read</span>{% endif %}
+            {% if page.extra.series %}<span class="series-badge">{{ page.extra.series }}</span>{% endif %}
+        </span>
+        <a href="{{ page.permalink }}">{{ page.title }}</a>
+        {% if page.description %}
+        <p class="post-list-desc">{{ page.description }}</p>
+        {% endif %}
+        {% if page.taxonomies.tags %}
+        <ul class="tag-list">
+            {% for tag in page.taxonomies.tags %}
+            <li><a href="{{ get_taxonomy_url(kind='tags', name=tag) }}" class="tag">#{{ tag }}</a></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="empty">Nothing here yet.</p>
+{% endif %}
 {% endblock content %}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 360">
+  <defs>
+    <marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 z" fill="#5a7a46"/>
+    </marker>
+    <style>
+      .bg   { fill: #f0f4eb; }
+      .node { fill: #e4ecda; stroke: #5a7a46; stroke-width: 1.5; }
+      .ds   { fill: #d0e4c4; stroke: #5a7a46; stroke-width: 1.5; }
+      .edge { stroke: #5a7a46; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+      .lbl  { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 13px; fill: #2c3d20; text-anchor: middle; dominant-baseline: middle; }
+      .sub  { font-family: system-ui, sans-serif; font-size: 10px; fill: #6a8a60; text-anchor: middle; dominant-baseline: middle; }
+      @media (prefers-color-scheme: dark) {
+        .bg   { fill: #111a0d; }
+        .node { fill: #1e2d18; stroke: #6a9a56; }
+        .ds   { fill: #162310; stroke: #6a9a56; }
+        .lbl  { fill: #b8cca4; }
+        .sub  { fill: #6a9a56; }
+        .edge { stroke: #6a9a56; }
+      }
+    </style>
+  </defs>
+
+  <rect width="580" height="360" class="bg" rx="12"/>
+
+  <!-- Row 1: Service -->
+  <rect x="200" y="30" width="180" height="44" rx="8" class="node"/>
+  <text x="290" y="52" class="lbl">Service</text>
+
+  <!-- Arrow: Service → Query Planner -->
+  <line x1="290" y1="74" x2="290" y2="108" class="edge"/>
+
+  <!-- Row 2: Query Planner -->
+  <rect x="180" y="108" width="220" height="44" rx="8" class="node"/>
+  <text x="290" y="130" class="lbl">Query Planner</text>
+
+  <!-- Arrows: Query Planner → Providers -->
+  <line x1="200" y1="152" x2="110" y2="196" class="edge"/>
+  <line x1="290" y1="152" x2="290" y2="196" class="edge"/>
+  <line x1="380" y1="152" x2="470" y2="196" class="edge"/>
+
+  <!-- Row 3: Providers -->
+  <rect x="40"  y="196" width="140" height="44" rx="8" class="node"/>
+  <text x="110" y="218" class="lbl">Provider</text>
+
+  <rect x="220" y="196" width="140" height="44" rx="8" class="node"/>
+  <text x="290" y="218" class="lbl">Provider</text>
+
+  <rect x="400" y="196" width="140" height="44" rx="8" class="node"/>
+  <text x="470" y="218" class="lbl">Provider</text>
+
+  <!-- Arrows: Providers → Datasources -->
+  <line x1="110" y1="240" x2="110" y2="284" class="edge"/>
+  <line x1="290" y1="240" x2="290" y2="284" class="edge"/>
+  <line x1="470" y1="240" x2="470" y2="284" class="edge"/>
+
+  <!-- Row 4: Datasources -->
+  <rect x="40"  y="284" width="140" height="44" rx="8" class="ds"/>
+  <text x="110" y="306" class="lbl">EventStore</text>
+
+  <rect x="220" y="284" width="140" height="44" rx="8" class="ds"/>
+  <text x="290" y="306" class="lbl">LDAP</text>
+
+  <rect x="400" y="284" width="140" height="44" rx="8" class="ds"/>
+  <text x="470" y="306" class="lbl">SQL</text>
+
+</svg>

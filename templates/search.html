@@ -1,0 +1,14 @@
+{% extends "base.html" %} {% block content %}
+<div class="search-page">
+    <span class="eyebrow">Search</span>
+    <h1>Search</h1>
+    <div class="search-box">
+        <input type="search" id="search-input" placeholder="Search posts…" autofocus autocomplete="off">
+    </div>
+    <ul class="post-list" id="search-results" style="margin-top: var(--size-8);"></ul>
+    <p class="empty" id="search-empty" hidden>No results found.</p>
+</div>
+<script src="{{ get_url(path='elasticlunr.min.js') }}"></script>
+<script src="{{ get_url(path='search_index.en.js') }}"></script>
+<script src="{{ get_url(path='js/search.js') }}"></script>
+{% endblock content %}

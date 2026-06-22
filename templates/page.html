@@ -1,11 +1,75 @@
-{% extends "base.html" %} {% block content %}
-<article class="post">
+{% extends "base.html" %}
+{% block main_class %}main--post{% endblock %}
+{% block content %}
+<div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+<article class="post h-entry">
+    <a class="u-url" href="{{ page.permalink }}" hidden></a>
+    <a class="p-author h-card u-url" href="{{ config.base_url }}" rel="author" hidden>{{ config.extra.author }}</a>
     <header class="post-header">
-        {% if page.date %}<time class="post-date"
-            >{{ page.date | date(format="%B %d, %Y") }}</time
-        >{% endif %}
-        <h1>{{ page.title }}</h1>
+        {% if page.date %}<time class="post-date dt-published" datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%B %d, %Y") }}</time>{% endif %}
+        {% if page.reading_time %}<span class="post-reading-time">{{ page.reading_time }} min read</span>{% endif %}
+        <h1 class="p-name">{{ page.title }}</h1>
+        {% if page.extra.subtitle %}
+        <p class="post-subtitle">{{ page.extra.subtitle }}</p>
+        {% endif %}
+        {% if page.taxonomies.tags %}
+        <ul class="tag-list">
+            {% for tag in page.taxonomies.tags %}
+            <li><a href="{{ get_taxonomy_url(kind='tags', name=tag) }}" class="tag">#{{ tag }}</a></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
     </header>
-    <div class="post-body">{{ page.content | safe }}</div>
+
+    {% set has_toc = page.toc %}
+    {% set has_series = page.extra.series %}
+    {% set layout_mod = "" %}
+    {% if has_toc and has_series %}{% set layout_mod = "post-layout--full" %}
+    {% elif has_toc %}{% set layout_mod = "post-layout--toc" %}
+    {% elif has_series %}{% set layout_mod = "post-layout--series" %}
+    {% endif %}
+
+    <div class="post-layout {{ layout_mod }}">
+        {% if has_toc %}
+        <aside class="post-sidebar">
+            <nav class="toc toc--plain" aria-label="Table of contents">
+                <ol>
+                    {% for h in page.toc %}
+                    <li>
+                        <a href="{{ h.permalink | safe }}">{{ h.title }}</a>
+                        {% if h.children %}
+                        <ol>
+                            {% for h2 in h.children %}
+                            <li><a href="{{ h2.permalink | safe }}">{{ h2.title }}</a></li>
+                            {% endfor %}
+                        </ol>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ol>
+            </nav>
+        </aside>
+        {% endif %}
+
+        <div class="post-body e-content">{{ page.content | safe }}</div>
+
+        {% if has_series %}
+        {% set blog_section = get_section(path="blog/_index.md") %}
+        {% set series_pages = blog_section.pages | filter(attribute="extra.series", value=page.extra.series) %}
+        {% if series_pages | length > 1 %}
+        <aside class="post-sidebar-right">
+            <nav class="toc--plain" aria-label="Series navigation">
+                <ol class="series-list">
+                    {% for p in series_pages %}
+                    <li class="{% if p.permalink == page.permalink %}series-current{% endif %}">
+                        <a href="{{ p.permalink }}">{{ p.title }}</a>
+                    </li>
+                    {% endfor %}
+                </ol>
+            </nav>
+        </aside>
+        {% endif %}
+        {% endif %}
+    </div>
 </article>
 {% endblock content %}

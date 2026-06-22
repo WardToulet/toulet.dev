@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440">
+  <defs>
+    <marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6 z" fill="#5a7a46"/>
+    </marker>
+    <style>
+      .bg   { fill: #f0f4eb; }
+      .node { fill: #e4ecda; stroke: #5a7a46; stroke-width: 1.5; }
+      .act  { fill: #d0e4c4; stroke: #5a7a46; stroke-width: 1.5; }
+      .edge { stroke: #5a7a46; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+      .lbl  { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 12px; fill: #2c3d20; text-anchor: middle; dominant-baseline: middle; }
+      .elbl { font-family: system-ui, sans-serif; font-size: 10px; fill: #6a8a60; font-style: italic; text-anchor: middle; }
+      .ann  { font-family: system-ui, sans-serif; font-size: 10px; fill: #8aaa80; text-anchor: middle; }
+      @media (prefers-color-scheme: dark) {
+        .bg   { fill: #111a0d; }
+        .node { fill: #1e2d18; stroke: #6a9a56; }
+        .act  { fill: #162310; stroke: #6a9a56; }
+        .lbl  { fill: #b8cca4; }
+        .elbl { fill: #6a9a56; }
+        .ann  { fill: #4a7038; }
+        .edge { stroke: #6a9a56; }
+      }
+    </style>
+  </defs>
+
+  <rect width="700" height="440" class="bg" rx="12"/>
+
+  <!-- ── Row 1 (y=95) ── -->
+
+  <!-- User -->
+  <ellipse cx="75" cy="95" rx="55" ry="26" class="act"/>
+  <text x="75" y="95" class="lbl">User</text>
+
+  <!-- Executor -->
+  <rect x="155" y="73" width="140" height="44" rx="8" class="node"/>
+  <text x="225" y="95" class="lbl">Executor</text>
+
+  <!-- Planner -->
+  <rect x="330" y="73" width="140" height="44" rx="8" class="node"/>
+  <text x="400" y="95" class="lbl">Planner</text>
+
+  <!-- Query Engine -->
+  <rect x="510" y="73" width="160" height="44" rx="8" class="node"/>
+  <text x="590" y="95" class="lbl">Query Engine</text>
+
+  <!-- ── Row 2 (y=265) ── -->
+
+  <!-- Protocol Services -->
+  <rect x="155" y="243" width="140" height="44" rx="8" class="node"/>
+  <text x="225" y="260" class="lbl">Protocol</text>
+  <text x="225" y="276" class="lbl">Services</text>
+
+  <!-- Command Engine -->
+  <rect x="330" y="243" width="140" height="44" rx="8" class="node"/>
+  <text x="400" y="265" class="lbl">Command Engine</text>
+
+  <!-- Mutating Service -->
+  <rect x="510" y="243" width="160" height="44" rx="8" class="node"/>
+  <text x="590" y="265" class="lbl">Mutating Service</text>
+  <text x="590" y="300" class="ann">owns Aggregate</text>
+
+  <!-- ── Row 3 (y=390) ── -->
+
+  <!-- HR / Events -->
+  <ellipse cx="75" cy="390" rx="55" ry="26" class="act"/>
+  <text x="75" y="385" class="lbl">HR /</text>
+  <text x="75" y="400" class="lbl">Events</text>
+
+  <!-- Lifecycle Service -->
+  <rect x="155" y="368" width="140" height="44" rx="8" class="node"/>
+  <text x="225" y="385" class="lbl">Lifecycle</text>
+  <text x="225" y="401" class="lbl">Service</text>
+
+  <!-- ── Edges ── -->
+
+  <!-- User ↔ Executor -->
+  <line x1="130" y1="91" x2="155" y2="91" class="edge"/>
+  <line x1="155" y1="99" x2="130" y2="99" class="edge"/>
+
+  <!-- Executor ↔ Planner: plan -->
+  <line x1="295" y1="91" x2="330" y2="91" class="edge"/>
+  <line x1="330" y1="99" x2="295" y2="99" class="edge"/>
+  <text x="312" y="82" class="elbl">plan</text>
+
+  <!-- Planner ↔ Query Engine: state -->
+  <line x1="470" y1="91" x2="510" y2="91" class="edge"/>
+  <line x1="510" y1="99" x2="470" y2="99" class="edge"/>
+  <text x="490" y="82" class="elbl">state</text>
+
+  <!-- Executor → Protocol Services: call -->
+  <line x1="225" y1="117" x2="225" y2="243" class="edge"/>
+  <text x="236" y="182" class="elbl" text-anchor="start">call</text>
+
+  <!-- Protocol Services → Command Engine: effect -->
+  <line x1="295" y1="265" x2="330" y2="265" class="edge"/>
+  <text x="312" y="257" class="elbl">effect</text>
+
+  <!-- Command Engine → Mutating Service: command -->
+  <line x1="470" y1="265" x2="510" y2="265" class="edge"/>
+  <text x="490" y="257" class="elbl">command</text>
+
+  <!-- HR Events → Lifecycle Service -->
+  <line x1="130" y1="390" x2="155" y2="390" class="edge"/>
+
+  <!-- Lifecycle Service → Command Engine: command (diagonal) -->
+  <path d="M 295 385 Q 400 385 400 287" class="edge"/>
+  <text x="368" y="372" class="elbl">command</text>
+
+</svg>

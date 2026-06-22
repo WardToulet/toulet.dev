@@ -41,7 +41,7 @@
           type = "app";
           program = toString (pkgs.writeShellScript "serve" ''
             set -e
-            zola serve --interface 0.0.0.0 --port 1111 --base-url localhost
+            zola serve --interface 0.0.0.0 --port 1111 --base-url localhost --drafts
           '');
         };
       });
